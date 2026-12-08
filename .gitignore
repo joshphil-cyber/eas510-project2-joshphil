@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+.DS_Store
+# large raw data (never commit)
+data/raw/
+data/full/*
+!data/full/.gitkeep
+*.zip
+rba-dataset.csv
+# scratch output
+results/smoke/
