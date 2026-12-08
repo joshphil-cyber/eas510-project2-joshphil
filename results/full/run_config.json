@@ -1,0 +1,20 @@
+{
+  "ROOT": "/home/sysadmin/eas510-project2-joshphil",
+  "SEED": "42",
+  "RAW_CSV": "/home/sysadmin/eas510-project2-joshphil/data/raw/rba-dataset.csv",
+  "SAMPLE_CSV": "/home/sysadmin/eas510-project2-joshphil/data/sample/rba_sample.csv.gz",
+  "FULL_CSV": "/home/sysadmin/eas510-project2-joshphil/data/full/rba_subset.csv.gz",
+  "ZENODO_URL": "https://zenodo.org/records/6782156/files/rba-dataset.zip",
+  "SAMPLE_USER_FRAC": "0.003",
+  "FULL_USER_FRAC": "0.01",
+  "OUTER_FOLDS": "5",
+  "INNER_FOLDS": "3",
+  "N_REPEATS": "{'sample': 1, 'full': 1}",
+  "ALERT_BUDGET": "0.01",
+  "MIN_POSITIVES": "15",
+  "RF_TREES": "{'sample': 40, 'full': 100}",
+  "GRIDS": "{'logreg': {'clf__C': [0.1, 1.0, 10.0]}, 'tree': {'clf__max_depth': [4, 8, 16], 'clf__min_samples_leaf': [5]}, 'forest': {'clf__min_samples_leaf': [2, 10]}}",
+  "FEATURE_SETS": "['basic', 'history', 'history+attackip']",
+  "MODELS": "['logreg', 'tree', 'forest']",
+  "RARE_CATEGORY_MIN_COUNT": "20"
+}

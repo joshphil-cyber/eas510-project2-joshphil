@@ -1,0 +1,29 @@
+{
+  "rows_loaded": 131066,
+  "missing_before": {
+    "ASN": 0,
+    "Browser Name and Version": 0,
+    "Country": 0,
+    "Device Type": 0,
+    "Is Account Takeover": 0,
+    "Is Attack IP": 0,
+    "Login Successful": 0,
+    "Login Timestamp": 0,
+    "OS Name and Version": 0,
+    "Round-Trip Time [ms]": 122214,
+    "User ID": 0
+  },
+  "rows_after_successful_only": 131066,
+  "rows_after_dropping_bad_user_or_timestamp": 131066,
+  "rows_after_dedup": 131066,
+  "rows_final": 131066,
+  "users_final": 32939,
+  "takeover_rows": 140,
+  "takeover_rate": 0.0010681641310484795,
+  "attack_ip_rows": 8449,
+  "mode": "full",
+  "data_file": "/home/sysadmin/eas510-project2-joshphil/data/full/rba_subset.csv.gz",
+  "python": "3.12.3",
+  "sklearn": "1.9.1",
+  "os": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39"
+}
