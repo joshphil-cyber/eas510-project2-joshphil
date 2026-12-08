@@ -12,3 +12,5 @@ data/full/*
 rba-dataset.csv
 # scratch output
 results/smoke/
+results/full_run.log
+results/full_runlog
