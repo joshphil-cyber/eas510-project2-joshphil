@@ -14,11 +14,11 @@ Tested on Python 3.12.3, Ubuntu (Windows Subsystem for Linux). Dependencies are 
 
 ## Sample run (default, no downloads)
 ```bash
-python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
+python -m venv .venv && source .venv/bin/activate
 python -m pip install -r requirements.txt
 python main.py
 ```
-Writes metrics, figures and error tables to `results/sample/`. Expected runtime: <FILL> min on <FILL cores>;
+Writes metrics, figures and error tables to `results/sample/`. Expected runtime: 285 seconds (4 min 45 sec) on 8 cores;
 peak memory < 2 GB. Sample metrics are in `results/sample/metrics_summary.csv`; small variation across
 machines/library versions is possible (the sample has few positives, so one flipped prediction moves recall noticeably).
 
