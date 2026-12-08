@@ -22,8 +22,9 @@ Writes metrics, figures and error tables to `results/sample/`. Expected runtime:
 peak memory < 2 GB. Sample metrics are in `results/sample/metrics_summary.csv`; small variation across
 machines/library versions is possible (the sample has few positives, so one flipped prediction moves recall noticeably).
 
-**Results summary**:
+**Results summary**: The expected values differ by ±0.02 across machines. The sample has only 140 takeover rows, so one changed prediction can significantly affect recall.
 
+**Sample Data** (Functionality check; report.md will explain results in more detail)
 | Model | Feature Set | AP Mean | AP SD | ROC-AUC Mean | ROC-AUC SD | Recall @ 1% | Precision | Recall | F1 | TP | FP | FN | TN | Accuracy | False Alarm Rate |
 |:------|:------------|--------:|------:|-------------:|-----------:|-----------:|----------:|-------:|---:|---:|---:|---:|---:|---------:|-----------------:|
 | LogReg | Basic | 0.1852 | 0.0557 | 0.9685 | 0.0159 | 0.5857 | 0.1798 | 0.5857 | 0.2752 | 82 | 374 | 58 | 41266 | 0.9897 | 0.0090 |
