@@ -1,0 +1,14 @@
+{
+  "full": {
+    "rows": 633279,
+    "users": 165386,
+    "takeover_rows": 140
+  },
+  "sample": {
+    "rows": 41780,
+    "users": 9858,
+    "takeover_rows": 140
+  },
+  "raw_rows": 31269264,
+  "takeover_users_in_raw": 138
+}
