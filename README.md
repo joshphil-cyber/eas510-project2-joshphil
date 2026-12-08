@@ -1,5 +1,5 @@
 # ML Suspicious Login Detector — EAS 510 Project 2
-**Author:** Josh Philip (NETID: <netid>) · **Report:** [report.md](report.md)
+**Author:** Josh Philip (NETID: joshphil) · **Report:** [report.md](report.md)
 
 Can supervised ML separate account-takeover (ATO) logins from normal logins in the
 Risk-Based Authentication (RBA) login dataset (Wiefling et al., 2022)? I compare Logistic
@@ -9,7 +9,7 @@ features, using nested, user-grouped, stratified cross-validation.
 **Results summary:** <FILL IN 2–3 lines with real numbers from results/full/metrics_summary.csv>
 
 ## Environment
-Tested on Python <FILL e.g. 3.12.3>, <FILL OS>. Dependencies are pinned in `requirements.txt`
+Tested on Python 3.12.3, Ubuntu (Windows Subsystem for Linux). Dependencies are pinned in `requirements.txt`
 (numpy, pandas, scikit-learn, scipy, matplotlib). No system packages, GPU, network or credentials needed for the sample run.
 
 ## Sample run (default, no downloads)
