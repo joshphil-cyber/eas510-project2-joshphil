@@ -31,7 +31,20 @@ Unauthorized access to enterprise networks and software could lead to account ta
 ## 6. Results
 Higher is better except false-alarm rate. Dataset: **full subset**; nested CV as above. Source: [results/full/metrics_summary.csv](results/full/metrics_summary.csv).
 
-<FILL: paste results/full/metrics_summary.md here>
+**Table**:
+### Results Summary
+
+| Model  | Features            | AP (Mean ± SD) | ROC-AUC | Recall @ 1% | Precision | Recall | F1    | FP  | FN  |
+|:-------|:--------------------|:---------------|--------:|------------:|----------:|-------:|------:|----:|----:|
+| LogReg | Basic               | 0.177 ± 0.084  | 0.973   | 0.764       | 0.192     | 0.514  | 0.280 | 303 | 68  |
+| Tree   | Basic               | 0.090 ± 0.031  | 0.815   | 0.521       | 0.166     | 0.243  | 0.197 | 171 | 106 |
+| Forest | Basic               | 0.237 ± 0.062  | 0.921   | 0.700       | 0.207     | 0.386  | 0.269 | 207 | 86  |
+| LogReg | History             | 0.383 ± 0.102  | 0.972   | 0.857       | 0.411     | 0.414  | 0.413 | 83  | 82  |
+| Tree   | History             | 0.366 ± 0.073  | 0.788   | 0.593       | 0.632     | 0.343  | 0.444 | 28  | 92  |
+| Forest | History             | 0.537 ± 0.075  | 0.954   | 0.807       | 0.566     | 0.521  | 0.543 | 56  | 67  |
+| LogReg | History + Attack IP | 0.383 ± 0.127  | 0.974   | 0.857       | 0.467     | 0.407  | 0.435 | 65  | 83  |
+| Tree   | History + Attack IP | 0.370 ± 0.082  | 0.785   | 0.586       | 0.676     | 0.357  | 0.467 | 24  | 90  |
+| Forest | History + Attack IP | 0.537 ± 0.065  | 0.958   | 0.807       | 0.606     | 0.471  | 0.530 | 43  | 74  |
 
 ![Average precision by model and feature set, mean ± SD over outer folds](results/full/model_comparison.png)
 ![Pooled out-of-fold precision-recall curves, history features](results/full/pr_curves_history.png)
