@@ -31,8 +31,7 @@ Unauthorized access to enterprise networks and software could lead to account ta
 ## 6. Results
 Higher is better except false-alarm rate. Dataset: **full subset**; nested CV as above. Source: [results/full/metrics_summary.csv](results/full/metrics_summary.csv).
 
-**Table**:
-### Results Summary
+# Results Summary
 
 | Model  | Features            | AP (Mean ± SD) | ROC-AUC | Recall @ 1% | Precision | Recall | F1    | FP  | FN  |
 |:-------|:--------------------|:---------------|--------:|------------:|----------:|-------:|------:|----:|----:|
