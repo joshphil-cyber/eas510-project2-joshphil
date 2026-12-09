@@ -6,7 +6,6 @@ Risk-Based Authentication (RBA) login dataset (Wiefling et al., 2022)? I compare
 Regression (baseline), Decision Tree and Random Forest, with and without per-user *history*
 features, using nested, user-grouped, stratified cross-validation.
 
-**Results summary:** <FILL IN 2–3 lines with real numbers from results/full/metrics_summary.csv>
 
 ## Environment
 Tested on Python 3.12.3, Ubuntu (Windows Subsystem for Linux). Dependencies are pinned in `requirements.txt`
