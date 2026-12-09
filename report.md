@@ -29,9 +29,12 @@ Unauthorized access to enterprise networks and software could lead to account ta
 **Config/seeds:** config.py, SEED=42; `results/full/run_config.json`.
 
 ## 6. Results
-Higher is better except false-alarm rate. Dataset: **full subset**; nested CV as above. Source: [results/full/metrics_summary.csv](results/full/metrics_summary.csv).
+Dataset: **full subset**; nested CV as above. Source: [results/full/metrics_summary.csv](results/full/metrics_summary.csv)
+and [`results/full/fold_metrics.csv`](results/full/fold_metrics.csv).
 
-# Results Summary
+The results below are from the **full subset**, which consists of 131,066 successful logins, 32,939 users and 140 takeover rows. These were evaluated using a nested 5-fold cross-validation with [1] repeat (see `results/full/run_config.json`). To ensure the runtime is feasible, I used a reduced configuration: 1% of users, 100 trees per forest, 1 CV repeat. AP, ROC-AUC and recall@1% are means over 5 outer test folds; precision, recall, F1, FP and FN are computed from confusion matrices pooled over those 5 folds. Higher is better for all metrics except FP and FN
+
+### Results Summary
 
 | Model  | Features            | AP (Mean ± SD) | ROC-AUC | Recall @ 1% | Precision | Recall | F1    | FP  | FN  |
 |:-------|:--------------------|:---------------|--------:|------------:|----------:|-------:|------:|----:|----:|
