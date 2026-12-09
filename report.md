@@ -1,5 +1,3 @@
-<!-- TEMPLATE. Replace every <FILL> with REAL numbers from results/full/. Delete these comment lines.
-     Target 2,500–3,500 words excluding References/Appendix/AI disclosure. Do not report anything you did not run. -->
 # Detecting Account-Takeover Logins with Classical ML on the RBA Dataset
 
 ## 1. Abstract
@@ -24,11 +22,17 @@ Unauthorized access to enterprise networks and software could lead to account ta
 **Sample sizes**: the raw file has 31,269,264 rows. Takeovers are extremely rare, so I sampled whole *users* (keeping their historical logins intact) using a deterministic hash of their userID, and always kept every user with a takeover login (138 users, 140 takeover rows). Only successful logins were kept.
 
 ## 5. Methodology
-**Baseline & comparison.** Logistic Regression (class-balanced, one-hot categoricals) is the baseline; Decision Tree (interpretable) and Random Forest (ensemble) are the alternatives. Second axis: feature set basic → history → history+attack-IP.
-**Validation.** Nested CV: outer 5-fold `StratifiedGroupKFold` (group = user, stratified on label) gives untouched test folds (<FILL> repeats in full); inner 3-fold grouped CV on the outer-train part chooses hyperparameters (grid in config.py, scoring = average precision) and, from out-of-fold predictions, the decision threshold maximizing F1. Test folds are scored once.
-**Leakage safeguards.** All imputation, scaling and encoding sit inside the sklearn Pipeline and are fit on training data only; grouping by user stops one user's logins appearing in both train and test; history features use only earlier logins of the same user; `Is Attack IP` is isolated as an ablation because it is close to label-adjacent. Caveat: folds are not time-ordered; see Limitations.
-**Metrics.** Average precision (threshold-free, primary), ROC-AUC, recall at a 1% alert budget, and pooled precision/recall/F1/false-alarm rate (confusion counts summed over test folds). Accuracy is reported but not used for selection since predicting "normal" always scores ≈ <FILL>%.
-**Config/seeds:** config.py, SEED=42; `results/full/run_config.json`.
+**Baseline**: the task is a binary classification of successful logons (1 = account takeover). Logistic regression is the baseline algorithm while Decision Tree and Random Forest are the alternatives. As discussed in class, decision tree provides rules and conditions that are interpretable and essentially Yes/No questions until reaching the final level of leaves. Random forest takes it to the next step by combining multiple trees and asking whether that conglomerate outperforms a single tree. The features were split into three categories: basic (single-login), history (user's prior login history) and history+attackip (incorporating a known-attacker flag). The nine model/feature combinations use identical data, folds, and hyperparameter tuning.
+
+**Preprocessing**: There were some missing round-trip times that were filled with training-fold median values. Columns with categories like `country`, `asn`, `browser`, `os`, `device`) are pooled together if any one category is seen less than twenty times in a fold. They are pooled into an "infrequent" bucket. In logistic regression, the categories are one-hot encoded while for decision tree and random forest, they are instead integer-coded. These preprocessing steps are within `scikit-learn`.
+
+**History Features**: these features use the user's earlier successful logins (sorted chronologically). Folds are grouped by user to prevent the same user appearing in both training and testing data.
+
+**Validation**: The validation technique I used was nested cross-validation. The outer loop is a 5-fold `StratifiedGroupKFold` (groups = user, stratified on the takeover label. used seed = 42 for determinism) repeated one time. Each outer test fold is used once for final scoring. In each outer training set, a 3-fold grouped, stratified inner search selects hyperparameters by average precision (AP). The inner out-of-fold predictions of the selected configuration then chooses the decision threshold that maximizes F1 and that threshold is applied to the outer test fold as is. All models use weighting to counter the inherent imbalance in the dataset. A fixed seed (42) is set in `config.py` and settings are stored in `results/full/run_config.json`.
+
+**Feature Importance**: impurity-based features were implemented using the decision tree and random forest algorithms on all categorical data. Due to their descriptive nature, they lacked importance to the analysis.
+
+**Configuration**: The *full* experiment was computed using a scaled-down configuration for runtime reasons (using roughly 1% of users, 100 trees, 1 repeat) which ran for 22 minutes on WSL Ubuntu
 
 ## 6. Results
 Dataset: **full subset**; nested CV as above. Source: [results/full/metrics_summary.csv](results/full/metrics_summary.csv)
@@ -91,9 +95,7 @@ On this dataset, per-user login history was the most useful feature when it came
 - Wiefling, S., Jørgensen, P. R., Thunem, S., & Lo Iacono, L. (2022). *Pump Up Password Security! Evaluating and Enhancing Risk-Based Authentication on a Real-World Large-Scale Online Service.* ACM TOPS 26(1), 6. https://doi.org/10.1145/3546069
 - Wiefling, S., et al. (2022). *Login Data Set for Risk-Based Authentication* (v1.0.0). Zenodo. https://doi.org/10.5281/zenodo.6782155
 - Jurišić, M., Tomičić, I., & Grd, P. (2023). User Behavior Analysis for Detecting Compromised User Accounts: A Review Paper.
-- Doerfler, P., et al. (2019). Evaluating Login Challenges as a Defense Against Account Takeover. <FILL venue/DOI>
-- Freeman, D. M., et al. (2016). Who Are You? A Statistical Approach to Measuring User Authenticity. NDSS. <verify>
-- Pedregosa, F., et al. (2011). Scikit-learn: Machine Learning in Python. JMLR 12.
+- Doerfler, P., et al. (2019). Evaluating Login Challenges as a Defense Against Account Takeover. In *Proceedings of the 2019 World Wide Web Conference (WWW '19)*, pp. 372-382. ACM. https://doi.org/10.1145/3308558.3313481
 - https://github.com/irissees/Account-Takeover-Classification
 
 ## 10. Contributions and AI Assistance
