@@ -3,7 +3,7 @@
 Usage:  python data/download.py            # download + unzip + build sample/full
         python data/download.py --skip-download   # if rba-dataset.csv is already in data/raw/
 The zip is several GB; this is only needed for --full or to regenerate the sample.
-Dataset: Wiefling et al. (2022), Zenodo, doi:10.5281/zenodo.6782155 (v1.0.0, retrieved <DATE>).
+Dataset: Wiefling et al. (2022), Zenodo, doi:10.5281/zenodo.6782155 (v1.0.0, 12-08-2026).
 """
 import sys
 import urllib.request
